@@ -1,0 +1,437 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <title>Zendx | After Effects Video Editing</title>
+
+    <meta name="description" content="Professional video editing services by Zendx. Choose your package, upload your footage and get your video edited.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Three.js background canvas -->
+    <canvas id="gl" aria-hidden="true"></canvas>
+
+    <div class="wrap">
+
+        <!-- HEADER -->
+        <header>
+            <span class="brand">ZENDX</span>
+
+            <nav>
+                <a href="#order">Order</a>
+                <a href="#budget">Budget</a>
+                <a href="#pay">Pay</a>
+
+                <a href="https://www.instagram.com/zendx.ae/"
+                   target="_blank"
+                   rel="noopener">
+                    Instagram
+                </a>
+            </nav>
+        </header>
+
+
+        <!-- HERO SECTION -->
+        <div class="hero">
+
+            <div class="logo" aria-label="Zendx logo">
+                ZENDX
+            </div>
+
+            <h1>Raw footage in. Beat-synced edit out.</h1>
+
+            <p>
+                I edit in After Effects. Upload your clips,
+                pick a song, set your budget and pay when you're ready.
+            </p>
+
+            <a class="btn px" href="#order">
+                Start your order
+            </a>
+
+            <!-- Editing timeline animation -->
+            <div class="tl" aria-hidden="true">
+
+                <div class="trk">
+                    <i class="clip px"
+                       style="left:0;width:26%;background:var(--pink);--d:.1s"></i>
+
+                    <i class="clip px"
+                       style="left:30%;width:18%;background:var(--cyan);--d:1s"></i>
+
+                    <i class="clip px"
+                       style="left:52%;width:40%;background:var(--pink);--d:1.7s"></i>
+                </div>
+
+                <div class="trk">
+                    <i class="clip px"
+                       style="left:8%;width:22%;background:#FF4D5A;--d:.4s"></i>
+
+                    <i class="clip px"
+                       style="left:34%;width:30%;background:var(--cyan);--d:1.2s"></i>
+
+                    <i class="clip px"
+                       style="left:68%;width:20%;background:#FF4D5A;--d:2.2s"></i>
+                </div>
+
+                <div class="trk">
+                    <i class="clip px"
+                       style="left:0;width:92%;background:#000;--d:.2s"></i>
+                </div>
+
+                <i class="head"></i>
+
+            </div>
+        </div>
+
+
+        <!-- MOVING TEXT -->
+        <div class="mq" aria-hidden="true">
+            <div>
+                <span>Glitch hits</span>
+                <span>Camera shake</span>
+                <span>Speed ramps</span>
+                <span>Color grade</span>
+                <span>Text animation</span>
+                <span>Light leaks</span>
+                <span>VHS look</span>
+                <span>Beat sync</span>
+                <span>Zoom transitions</span>
+            </div>
+        </div>
+
+
+        <!-- STEP 1: PACKAGE -->
+        <section id="order">
+
+            <h2>
+                <span class="num">1</span>
+                Choose a package
+            </h2>
+
+            <div id="packs"></div>
+
+        </section>
+
+
+        <!-- STEP 2: SONG -->
+        <section id="song">
+
+            <h2>
+                <span class="num">2</span>
+                Pick the song
+            </h2>
+
+            <div class="tabs">
+
+                <button class="tab"
+                        id="tSp"
+                        aria-pressed="true">
+                    Spotify
+                </button>
+
+                <button class="tab"
+                        id="tAp"
+                        aria-pressed="false">
+                    Apple Music
+                </button>
+
+            </div>
+
+            <input
+                id="songLink"
+                type="url"
+                placeholder="Paste a song link"
+                aria-label="Song link"
+            >
+
+            <div id="songMsg"
+                 aria-live="polite"
+                 class="mute">
+            </div>
+
+            <p class="mute">
+                Need ideas? Search by mood:
+            </p>
+
+            <div class="chips" id="chips"></div>
+
+        </section>
+
+
+        <!-- STEP 3: BUDGET AND EXTRAS -->
+        <section id="budget">
+
+            <h2>
+                <span class="num">3</span>
+                Add extras and set your budget
+            </h2>
+
+            <div id="extras"></div>
+
+            <label for="bud">
+                My budget in ₹
+            </label>
+
+            <input
+                id="bud"
+                type="number"
+                min="0"
+                inputmode="numeric"
+                placeholder="e.g. 1000"
+            >
+
+            <div id="budMsg" aria-live="polite"></div>
+
+            <label for="brief" class="mute">
+                Anything else? Style, reference reels, deadline
+            </label>
+
+            <textarea
+                id="brief"
+                rows="3"
+                placeholder="Tell us your editing requirements..."
+            ></textarea>
+
+        </section>
+
+
+        <!-- STEP 4: PAYMENT -->
+        <section id="pay">
+
+            <h2>
+                <span class="num">4</span>
+                Review and pay
+            </h2>
+
+            <input
+                id="name"
+                type="text"
+                placeholder="Your name"
+                autocomplete="name"
+            >
+
+            <input
+                id="phone"
+                type="tel"
+                placeholder="WhatsApp number"
+                autocomplete="tel"
+            >
+
+            <!-- Payment options -->
+            <label class="opt">
+
+                <input
+                    type="radio"
+                    name="adv"
+                    value="1"
+                    checked
+                >
+
+                <span>
+                    <b>Pay in full</b>
+                    <span class="mute">
+                        Start editing right away
+                    </span>
+                </span>
+
+            </label>
+
+
+            <label class="opt">
+
+                <input
+                    type="radio"
+                    name="adv"
+                    value="0.5"
+                >
+
+                <span>
+                    <b>Pay 50% now</b>
+                    <span class="mute">
+                        Rest on delivery, before the final file
+                    </span>
+                </span>
+
+            </label>
+
+
+            <!-- Price summary -->
+            <div class="sum" id="sum"></div>
+
+            <div id="msg" aria-live="polite"></div>
+
+
+            <!-- Payment buttons -->
+            <div class="row">
+
+                <button class="btn px" id="upi">
+                    Pay with UPI
+                </button>
+
+                <button class="btn alt px" id="wa">
+                    Send order on WhatsApp
+                </button>
+
+            </div>
+
+
+            <p class="mute" style="margin-top:20px">
+                Already paid? Enter the 12-digit UPI reference
+                number from your payment app to unlock the upload.
+            </p>
+
+
+            <input
+                id="utr"
+                type="text"
+                inputmode="numeric"
+                maxlength="12"
+                placeholder="12-digit UPI reference number"
+                aria-label="UPI reference number"
+            >
+
+            <button class="btn px" id="unlock">
+                Unlock upload
+            </button>
+
+            <div
+                id="umsg"
+                aria-live="polite"
+                style="min-height:24px;margin-top:8px">
+            </div>
+
+        </section>
+
+
+        <!-- STEP 5: VIDEO UPLOAD -->
+        <section id="upload">
+
+            <h2>
+                <span class="num">5</span>
+                Upload your footage
+            </h2>
+
+
+            <!-- Locked upload section -->
+            <div class="lock" id="lock">
+
+                <b>Locked until you pay</b>
+
+                <p class="mute">
+                    Pay 50% or the full amount above,
+                    then enter your UPI reference number
+                    to unlock uploads.
+                </p>
+
+            </div>
+
+
+            <!-- Unlocked upload section -->
+            <div id="upBox" hidden>
+
+                <label class="drop px" id="drop" for="file">
+
+                    <b>Tap to add videos</b>
+
+                    <br>
+
+                    <span class="mute">
+                        or drag them here
+                    </span>
+
+                    <input
+                        id="file"
+                        type="file"
+                        accept="video/*"
+                        multiple
+                    >
+
+                </label>
+
+
+                <ul class="files" id="files"></ul>
+
+                <p class="mute" id="fsum"></p>
+
+
+                <label for="link" class="mute">
+                    Files too big? Paste a Google Drive or WeTransfer link
+                </label>
+
+                <input
+                    id="link"
+                    type="url"
+                    placeholder="https://drive.google.com/..."
+                >
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer>
+
+            Zendx. Edited in Adobe After Effects.
+
+            <br>
+
+            <a
+                href="https://www.instagram.com/zendx.ae/"
+                target="_blank"
+                rel="noopener">
+                Instagram @zendx.ae
+            </a>
+
+            &nbsp;
+
+            <a
+                href="https://wa.me/917558079645"
+                target="_blank"
+                rel="noopener">
+                WhatsApp
+            </a>
+
+        </footer>
+
+    </div>
+
+
+    <!-- FIXED PRICE BAR -->
+    <div class="bar">
+
+        <span>
+            <span class="mute">Estimate</span>
+            <br>
+            <b id="tot">₹0</b>
+        </span>
+
+        <a class="btn px" href="#pay">
+            Review
+        </a>
+
+    </div>
+
+
+    <!-- THREE.JS LIBRARY -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <!-- YOUR JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+</html>
